@@ -1,0 +1,8 @@
+<?php
+// PDF simple, paginado, con fuentes estándar. No requiere Composer.
+function pdfReport(string $title,array $lines):string{
+ $encode=function(string $s):string{if(function_exists('iconv')){$v=iconv('UTF-8','Windows-1252//TRANSLIT',$s);if($v!==false)$s=$v;}else $s=preg_replace('/[^\x20-\x7e]/','?',$s);return str_replace(['\\','(',')',"\r","\n"],['\\\\','\\(','\\)',' ',' '],$s);};
+ $wrapped=[];foreach($lines as $line)foreach(explode("\n",wordwrap((string)$line,91,"\n",true)) as $l)$wrapped[]=$l;$pages=array_chunk($wrapped?:['Sin registros.'],46);$objs=[1=>'<< /Type /Catalog /Pages 2 0 R >>',3=>'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'];$kids=[];
+ foreach($pages as $i=>$page){$pid=4+$i*2;$cid=$pid+1;$kids[]="$pid 0 R";$stream="BT /F1 17 Tf 42 795 Td (".$encode($title).") Tj /F1 10 Tf 0 -24 Td (".$encode('Papelería | Uso interno | Página '.($i+1).' de '.count($pages)).") Tj 0 -23 Td ";foreach($page as $l)$stream.='('.$encode($l).") Tj 0 -15 Td\n";$stream.='ET';$objs[$pid]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents $cid 0 R >>";$objs[$cid]='<< /Length '.strlen($stream).">>\nstream\n$stream\nendstream";}
+ $objs[2]='<< /Type /Pages /Count '.count($pages).' /Kids ['.implode(' ',$kids).'] >>';ksort($objs);$out="%PDF-1.4\n";$offsets=[0];foreach($objs as $id=>$obj){$offsets[$id]=strlen($out);$out.="$id 0 obj\n$obj\nendobj\n";}$start=strlen($out);$out.="xref\n0 ".count($offsets)."\n0000000000 65535 f \n";for($i=1;$i<count($offsets);$i++)$out.=sprintf("%010d 00000 n \n",$offsets[$i]);return $out."trailer\n<< /Size ".count($offsets)." /Root 1 0 R >>\nstartxref\n$start\n%%EOF\n";
+}

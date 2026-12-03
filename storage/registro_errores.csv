@@ -1,0 +1,5 @@
+fecha,usuario,contexto,mensaje
+"2026-12-03 10:17:39",admin@papeleria.test,dashboard,"SQLSTATE[HY000] [2002] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"
+"2026-12-03 10:19:32",caja@papeleria.test,dashboard,"SQLSTATE[HY000] [2002] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"
+"2026-12-03 10:19:38",caja@papeleria.test,productos,"SQLSTATE[HY000] [2002] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"
+"2026-12-03 10:19:50",caja@papeleria.test,ventas,"SQLSTATE[HY000] [2002] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"

@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /perfiles_usuario/{uid} {
+   allow read: if request.auth != null && request.auth.uid == uid;
+   allow write: if false;
+  }
+  match /alertas_stock/{id} {
+   allow read: if request.auth != null && get(/databases/$(database)/documents/perfiles_usuario/$(request.auth.uid)).data.rol in ['administrador','cajero'];
+   allow write: if false;
+  }
+ }
+}

@@ -1,0 +1,4 @@
+fecha,usuario,operacion,detalle
+"2026-12-03 10:17:36",admin@papeleria.test,login,Acceso
+"2026-12-03 10:19:15",admin@papeleria.test,logout,Salida
+"2026-12-03 10:19:30",caja@papeleria.test,login,Acceso

@@ -1,0 +1,4 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(app|storage|database|docs|tests)(/|$) - [F,L,NC]
+RewriteRule ^$ public/ [R=302,L]
